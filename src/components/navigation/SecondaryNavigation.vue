@@ -194,6 +194,10 @@
       ],
     },
     {
+      label: 'navigation.academy',
+      route: '/academy',
+    },
+    {
       label: 'navigation.support',
       route: '/support',
     },

@@ -48,6 +48,49 @@
       "defaultShipping": false,
       "created_at": null,
       "updated_at": null
+    },
+    "course_types": {
+      "classroom": "Reguliere training",
+      "online": "Online training (e-learning)",
+      "webinar": "Webinar"
+    },
+    "course_categories": {
+      "brand": "Brand",
+      "domotica": "Building Automation",
+      "inbraak": "Inbraak",
+      "intercom": "Intercom",
+      "netwerk": "Netwerk",
+      "toegang": "Toegang",
+      "video": "Video"
+    },
+    "course_user_statuses": {
+      "registered": "Aangemeld",
+      "absent": "Niet aanwezig",
+      "not_certified": "Niet gecertificeerd",
+      "retake_required": "Herexamen noodzakelijk",
+      "passed": "Geslaagd",
+      "present": "Aanwezig",
+      "login_sent": "Inloggegevens gemaild",
+      "completed": "Training afgerond"
+    },
+    "course_approval_statuses": {
+      "pending": "Wacht op goedkeuring",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "waitlisted": "Wachtlijst"
+    },
+    "course_mail_types": {
+      "confirmation": "Bevestiging (training gaat door)",
+      "reminder": "Herinnering",
+      "registration": "Aanmelding ontvangen",
+      "unregistration": "Afmelding",
+      "approval_request": "Goedkeuringsverzoek",
+      "approval_approved": "Verzoek goedgekeurd",
+      "approval_rejected": "Verzoek afgewezen",
+      "cancellation": "Training geannuleerd",
+      "low_attendance": "Te weinig deelnemers (organisator)",
+      "custom": "Vrij bericht",
+      "waitlist": "Op wachtlijst geplaatst"
     }
   },
   "navigation": {
@@ -113,7 +156,8 @@
     "purchase": "Kopen",
     "cart_empty": "Je winkelwagen is leeg",
     "more_items": "meer items",
-    "addresses": "Adressen"
+    "addresses": "Adressen",
+    "academy": "Academy"
   },
   "menu": {
     "dashboard": "Dashboard",
@@ -136,7 +180,9 @@
     "shipping": "Verzending",
     "addresses": "Adressen",
     "users": "Gebruikers",
-    "signOut": "Uitloggen"
+    "signOut": "Uitloggen",
+    "academyRequests": "Trainingsaanvragen",
+    "academyCertificates": "Certificaten"
   },
   "button": {
     "new": "Nieuw",
@@ -325,7 +371,8 @@
       "eyebrow": "Osec Academy",
       "title": "Vergroot uw kennis, blijf gecertificeerd",
       "subtitle": "Praktijkgerichte producttrainingen en certificeringen, verzorgd door onze specialisten en toegankelijk voor elke installateur.",
-      "register": "Reserveer uw plek"
+      "register": "Reserveer uw plek",
+      "viewAll": "Bekijk alle trainingen"
     },
     "blog": {
       "eyebrow": "Nieuws & inzichten",
@@ -722,7 +769,7 @@
     "file_upload_progress": "Bestand uploaden in progres",
     "file_upload_success": "Bestand succesvol geupload",
     "file_upload_error": "Bestand uploaden mislukt",
-    "file_invalid_type": "Ongeldig bestandstype, toegestane bestandstypen: {fileType}",
+    "file_invalid_type": "Ongeldig bestandstype {fileType}, toegestane bestandstypen: {allowedTypes}",
     "file_max_allowed_limit": "Maximale limiet per upload: {maxFileSize}MB",
     "file_too_big": "Ongeldige bestandsgrootte, bestandsgrootte moet kleiner zijn dan {maxFileSize}",
     "drag_and_drop": "Sleep het bestand hierheen om te uploaden",
@@ -1971,5 +2018,221 @@
     "login_required_title": "Log in om dit bericht te lezen",
     "login_required_text": "Dit bericht is alleen beschikbaar voor klanten van Osec. Log in om verder te lezen.",
     "login": "Inloggen"
+  },
+  "academy": {
+    "eyebrow": "Osec Academy",
+    "title": "Trainingen & Evenementen",
+    "subtitle": "Producttrainingen, webinars en e-learning voor installateurs, verzorgd door de specialisten van Osec.",
+    "onRequest": "Osec verzorgt ook trainingen op aanvraag. Stuur een e-mail naar {email} als u hierover meer informatie wenst te ontvangen.",
+    "anytime": "24 uur per dag beschikbaar",
+    "anytimeShort": "24/7",
+    "actions": {
+      "login": "Inloggen",
+      "view": "Bekijk training",
+      "backToOverview": "Terug naar overzicht",
+      "createAccount": "Account aanmaken",
+      "register": "Aanmelden",
+      "confirmRegister": "Aanmelding bevestigen",
+      "request": "Aanmelding aanvragen",
+      "sendRequest": "Aanvraag versturen",
+      "unregister": "Afmelden",
+      "withdraw": "Aanvraag intrekken",
+      "approve": "Goedkeuren",
+      "reject": "Afwijzen",
+      "downloadPdf": "Download pdf"
+    },
+    "guest": {
+      "notice": "U ziet nu alleen de openbare trainingen. Log in om het volledige trainingsaanbod te bekijken en u aan te melden.",
+      "registerNotice": "Alleen ingelogde gebruikers kunnen zich aanmelden voor een training.",
+      "noCustomer": "Nog geen klant van Osec?",
+      "registerCompany": "Registreer uw bedrijf"
+    },
+    "upcoming": {
+      "title": "Eerstvolgende trainingen",
+      "subtitle": "De trainingen en webinars die als eerste op de agenda staan.",
+      "empty": "Er staan op dit moment geen trainingen gepland.",
+      "emptyHint": "Houd deze pagina in de gaten: nieuwe trainingen worden hier als eerste gepubliceerd.",
+      "emptyHintOnline": "Onze e-learning modules kunt u wel direct volgen, wanneer het u uitkomt."
+    },
+    "all": {
+      "title": "Volledig trainingsaanbod",
+      "subtitle": "Kies een categorie om de bijbehorende trainingen te tonen.",
+      "filterAll": "Alle"
+    },
+    "scheduled": {
+      "title": "Geplande trainingen en webinars",
+      "subtitle": "Klassikale trainingen en webinars op een vaste datum.",
+      "emptyCategory": "Er zijn helaas de komende maanden geen trainingen gepland in de categorie {category}."
+    },
+    "elearning": {
+      "title": "E-learning",
+      "subtitle": "24 uur per dag beschikbaar: volg de training in uw eigen tijd en tempo.",
+      "empty": "Er zijn geen e-learning modules in deze categorie."
+    },
+    "location": {
+      "webinar": "Online (webinar)",
+      "unknown": "Locatie volgt"
+    },
+    "tags": {
+      "elearning": "E-learning",
+      "webinar": "Webinar",
+      "full": "Vol",
+      "public": "Openbaar"
+    },
+    "state": {
+      "registered": "Aangemeld",
+      "pending": "Wacht op goedkeuring",
+      "companyRegistrations": "{count} aanmelding binnen uw bedrijf | {count} aanmeldingen binnen uw bedrijf"
+    },
+    "seats": {
+      "full": "Vol, aanmelden is niet meer mogelijk",
+      "left": "Nog {count} plaats beschikbaar | Nog {count} plaatsen beschikbaar",
+      "fullWaitlist": "Vol · wachtlijst mogelijk"
+    },
+    "detail": {
+      "notFoundTitle": "Training niet gevonden",
+      "notFoundText": "Deze training bestaat niet (meer) of is niet langer beschikbaar.",
+      "loginRequiredTitle": "Log in om deze training te bekijken",
+      "loginRequiredText": "Deze training is alleen zichtbaar voor klanten van Osec, of is niet langer beschikbaar. Log in om verder te gaan.",
+      "kitsTitle": "Beschikbare kits",
+      "kitsText": "Bij deze training kunt u tijdens het aanmelden een kit kiezen."
+    },
+    "facts": {
+      "type": "Soort training",
+      "date": "Datum",
+      "time": "Tijd",
+      "location": "Locatie",
+      "trainer": "Trainer",
+      "seats": "Beschikbaarheid"
+    },
+    "register": {
+      "panelTitle": "Aanmelden",
+      "dialogTitle": "Aanmelden voor training",
+      "registeredTitle": "U bent aangemeld",
+      "registeredText": "U ontvangt voorafgaand aan de training een bevestiging per e-mail.",
+      "registeredTextOnline": "U ontvangt de inloggegevens voor deze e-learning per e-mail.",
+      "fullTitle": "Deze training is vol",
+      "fullText": "Aanmelden is niet meer mogelijk.",
+      "intro": "Meld u direct aan voor deze training. U ontvangt een bevestiging per e-mail.",
+      "introOnline": "Meld u aan en volg deze e-learning wanneer het u uitkomt. U ontvangt de inloggegevens per e-mail.",
+      "unavailable": "Met uw account is aanmelden voor deze training niet mogelijk. Neem contact op via {email}."
+    },
+    "request": {
+      "dialogTitle": "Aanmelding aanvragen",
+      "dialogInfo": "Uw aanvraag wordt automatisch verstuurd naar de collega's binnen uw bedrijf die aanmeldingen mogen goedkeuren en naar Osec. U ontvangt een e-mail zodra uw aanvraag is goedgekeurd of afgewezen.",
+      "pendingText": "Uw aanvraag is verstuurd. U ontvangt een e-mail zodra deze is goedgekeurd of afgewezen.",
+      "approversTitle": "Wie kan uw aanvraag goedkeuren?",
+      "moreApprovers": "en nog {count} anderen",
+      "intro": "Voor deze training is goedkeuring nodig. Uw aanvraag wordt automatisch verstuurd naar de collega's binnen uw bedrijf die aanmeldingen mogen goedkeuren en naar Osec.",
+      "mailNotice": "U ontvangt een e-mail zodra uw aanvraag is goedgekeurd of afgewezen."
+    },
+    "form": {
+      "kit": "Gewenste kit",
+      "kitPlaceholder": "Kies een kit (optioneel)",
+      "comments": "Opmerkingen (optioneel)",
+      "commentsPlaceholder": "Bijvoorbeeld dieetwensen of een vraag aan de trainer"
+    },
+    "colleagues": {
+      "title": "Collega's aanmelden",
+      "help": "Onderstaande collega's hebben een Mijn Osec-account en kunt u voor deze training aanmelden. Ontbreekt er een collega? Maak dan een Mijn Osec-account aan onder {users}.",
+      "usersLink": "Gebruikers",
+      "search": "Zoek op naam of e-mailadres",
+      "empty": "Geen collega's gevonden.",
+      "you": "U",
+      "registerTitle": "Collega aanmelden"
+    },
+    "columns": {
+      "name": "Naam",
+      "email": "E-mailadres",
+      "role": "Rol",
+      "state": "Status",
+      "kit": "Kit",
+      "training": "Training",
+      "date": "Datum",
+      "participant": "Deelnemer",
+      "requestedAt": "Aangevraagd op",
+      "comment": "Opmerking",
+      "company": "Bedrijf",
+      "issuedAt": "Uitgiftedatum",
+      "certificate": "Certificaat"
+    },
+    "unregister": {
+      "title": "Afmelding bevestigen",
+      "withdrawTitle": "Aanvraag intrekken",
+      "message": "Weet u zeker dat u zich wilt afmelden voor deze training?",
+      "withdrawMessage": "Weet u zeker dat u uw aanvraag voor deze training wilt intrekken?",
+      "messageColleague": "Weet u zeker dat u {name} wilt afmelden voor deze training?"
+    },
+    "requests": {
+      "link": "Aanvragen",
+      "title": "Trainingsaanvragen",
+      "subtitle": "Beoordeel de openstaande aanmeldingsverzoeken van collega's binnen uw bedrijf.",
+      "empty": "Geen openstaande aanvragen",
+      "emptyDescription": "Er wachten op dit moment geen aanmeldingen op uw goedkeuring.",
+      "approveTitle": "Aanvraag goedkeuren",
+      "approveMessage": "Na goedkeuring is de deelnemer aangemeld voor de training en ontvangt hij of zij hiervan bericht per e-mail.",
+      "rejectTitle": "Aanvraag afwijzen",
+      "rejectMessage": "De aanvrager ontvangt per e-mail bericht dat de aanvraag is afgewezen.",
+      "reason": "Reden (optioneel)",
+      "reasonPlaceholder": "Licht kort toe waarom de aanvraag wordt afgewezen",
+      "forbidden": "U heeft geen rechten om trainingsaanvragen te beoordelen."
+    },
+    "certificates": {
+      "link": "Certificaten",
+      "title": "Certificaten",
+      "subtitle": "De certificaten die u bij de Osec Academy heeft behaald.",
+      "subtitleCompany": "De certificaten die u en uw collega's bij de Osec Academy hebben behaald.",
+      "empty": "Nog geen certificaten",
+      "emptyDescription": "Zodra een training met goed gevolg is afgerond, vindt u het certificaat hier terug.",
+      "filePrefix": "certificaat"
+    },
+    "messages": {
+      "actionFailed": "De actie kon niet worden uitgevoerd.",
+      "registered": "U bent aangemeld voor deze training.",
+      "requestSent": "Uw aanvraag is verstuurd en wacht op goedkeuring.",
+      "colleagueRegistered": "{name} is aangemeld voor deze training.",
+      "unregistered": "U bent afgemeld voor deze training.",
+      "requestWithdrawn": "Uw aanvraag is ingetrokken.",
+      "colleagueUnregistered": "{name} is afgemeld voor deze training.",
+      "requestApproved": "De aanvraag van {name} is goedgekeurd.",
+      "requestRejected": "De aanvraag van {name} is afgewezen."
+    },
+    "roles": {
+      "standard": "Standaard",
+      "installer": "Installateur",
+      "seller": "Verkoper",
+      "buyer": "Inkoper",
+      "manager": "Manager",
+      "admincustom": "Beheerder (aangepast)",
+      "admin": "Beheerder"
+    },
+    "waitlist": {
+      "tagFull": "Vol · wachtlijst",
+      "state": "Wachtlijst",
+      "statePosition": "Wachtlijst (positie {position})",
+      "count": "Nog niemand op de wachtlijst | {count} persoon op de wachtlijst | {count} personen op de wachtlijst",
+      "join": "Op wachtlijst plaatsen",
+      "joinIntro": "Plaats uzelf op de wachtlijst. Zodra er een plaats vrijkomt wordt u aangemeld en ontvangt u hiervan bericht per e-mail.",
+      "dialogTitle": "Op wachtlijst plaatsen",
+      "colleagueDialogTitle": "Collega op wachtlijst plaatsen",
+      "dialogInfo": "Deze training is vol. U wordt op de wachtlijst geplaatst en ontvangt bericht per e-mail zodra er een plaats vrijkomt.",
+      "colleagueDialogInfo": "Deze training is vol. {name} wordt op de wachtlijst geplaatst en ontvangt bericht per e-mail zodra er een plaats vrijkomt.",
+      "confirmJoin": "Op wachtlijst plaatsen",
+      "requestFullNote": "Deze training is vol. Na goedkeuring wordt u op de wachtlijst geplaatst en ontvangt u bericht zodra er een plaats vrijkomt.",
+      "fullOthersText": "U kunt collega's hieronder nog op de wachtlijst plaatsen.",
+      "panelTitle": "U staat op de wachtlijst",
+      "panelTitlePosition": "U staat op de wachtlijst (positie {position})",
+      "panelText": "Zodra er een plaats vrijkomt wordt u aangemeld en ontvangt u hiervan bericht per e-mail.",
+      "withdraw": "Van wachtlijst halen",
+      "withdrawTitle": "Wachtlijst verlaten",
+      "withdrawMessage": "Weet u zeker dat u uzelf van de wachtlijst voor deze training wilt halen?",
+      "withdrawMessageColleague": "Weet u zeker dat u {name} van de wachtlijst voor deze training wilt halen?",
+      "messages": {
+        "joined": "U staat op de wachtlijst voor deze training.",
+        "colleagueJoined": "{name} is op de wachtlijst geplaatst.",
+        "withdrawn": "U staat niet meer op de wachtlijst.",
+        "colleagueWithdrawn": "{name} is van de wachtlijst gehaald."
+      }
+    }
   }
 }

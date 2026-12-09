@@ -48,6 +48,49 @@
       "defaultShipping": false,
       "created_at": null,
       "updated_at": null
+    },
+    "course_types": {
+      "classroom": "Classroom training",
+      "online": "Online training (e-learning)",
+      "webinar": "Webinar"
+    },
+    "course_categories": {
+      "brand": "Fire",
+      "domotica": "Building Automation",
+      "inbraak": "Intrusion",
+      "intercom": "Intercom",
+      "netwerk": "Network",
+      "toegang": "Access control",
+      "video": "Video"
+    },
+    "course_user_statuses": {
+      "registered": "Registered",
+      "absent": "Absent",
+      "not_certified": "Not certified",
+      "retake_required": "Retake required",
+      "passed": "Passed",
+      "present": "Present",
+      "login_sent": "Login details sent",
+      "completed": "Training completed"
+    },
+    "course_approval_statuses": {
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "waitlisted": "Waiting list"
+    },
+    "course_mail_types": {
+      "confirmation": "Confirmation (training goes ahead)",
+      "reminder": "Reminder",
+      "registration": "Registration received",
+      "unregistration": "Unregistration",
+      "approval_request": "Approval request",
+      "approval_approved": "Request approved",
+      "approval_rejected": "Request rejected",
+      "cancellation": "Training cancelled",
+      "low_attendance": "Low attendance (organiser)",
+      "custom": "Custom message",
+      "waitlist": "Placed on waiting list"
     }
   },
   "navigation": {
@@ -103,7 +146,8 @@
     "purchase": "Purchase",
     "cart_empty": "Your cart is empty",
     "more_items": "more items",
-    "addresses": "Addresses"
+    "addresses": "Addresses",
+    "academy": "Academy"
   },
   "menu": {
     "dashboard": "Dashboard",
@@ -127,7 +171,9 @@
     "shipping": "Shipping",
     "addresses": "Addresses",
     "users": "Users",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "academyRequests": "Training requests",
+    "academyCertificates": "Certificates"
   },
   "button": {
     "back": "Back",
@@ -324,7 +370,8 @@
       "eyebrow": "Osec Academy",
       "title": "Sharpen your skills, stay certified",
       "subtitle": "Hands-on product training and certification sessions, hosted by our specialists and open to every installer.",
-      "register": "Save your seat"
+      "register": "Save your seat",
+      "viewAll": "View all trainings"
     },
     "blog": {
       "eyebrow": "News & insights",
@@ -725,7 +772,7 @@
     "file_upload_progress": "File upload in progress",
     "file_upload_success": "File successfully uploaded",
     "file_upload_error": "File upload error",
-    "file_invalid_type": "Invalid file type, allowed file types: {fileType}",
+    "file_invalid_type": "Invalid file type {fileType}, allowed file types: {allowedTypes}",
     "file_max_allowed_limit": "Maximum limit per upload: {maxFileSize}MB",
     "file_too_big": "Invalid file size, file size should be smaller than {maxFileSize}MB",
     "drag_and_drop": "Drag and drop file here to upload",
@@ -1968,5 +2015,221 @@
     "login_required_title": "Log in to read this article",
     "login_required_text": "This article is only available for Osec customers. Log in to continue reading.",
     "login": "Log in"
+  },
+  "academy": {
+    "eyebrow": "Osec Academy",
+    "title": "Trainings & Events",
+    "subtitle": "Product trainings, webinars and e-learning for installers, hosted by the Osec specialists.",
+    "onRequest": "Osec also provides trainings on request. Send an e-mail to {email} if you would like more information.",
+    "anytime": "Available 24 hours a day",
+    "anytimeShort": "24/7",
+    "actions": {
+      "login": "Log in",
+      "view": "View training",
+      "backToOverview": "Back to overview",
+      "createAccount": "Create account",
+      "register": "Register",
+      "confirmRegister": "Confirm registration",
+      "request": "Request registration",
+      "sendRequest": "Send request",
+      "unregister": "Unregister",
+      "withdraw": "Withdraw request",
+      "approve": "Approve",
+      "reject": "Reject",
+      "downloadPdf": "Download PDF"
+    },
+    "guest": {
+      "notice": "You are only seeing the public trainings. Log in to view the full training programme and to register.",
+      "registerNotice": "Only logged-in users can register for a training.",
+      "noCustomer": "Not an Osec customer yet?",
+      "registerCompany": "Register your company"
+    },
+    "upcoming": {
+      "title": "Upcoming trainings",
+      "subtitle": "The trainings and webinars that are next on the calendar.",
+      "empty": "There are no trainings scheduled at the moment.",
+      "emptyHint": "Keep an eye on this page: new trainings are published here first.",
+      "emptyHintOnline": "Our e-learning modules can be followed right away, whenever it suits you."
+    },
+    "all": {
+      "title": "Full training programme",
+      "subtitle": "Choose a category to show the matching trainings.",
+      "filterAll": "All"
+    },
+    "scheduled": {
+      "title": "Scheduled trainings and webinars",
+      "subtitle": "Classroom trainings and webinars on a fixed date.",
+      "emptyCategory": "Unfortunately there are no trainings scheduled in the category {category} for the coming months."
+    },
+    "elearning": {
+      "title": "E-learning",
+      "subtitle": "Available 24 hours a day: follow the training in your own time and at your own pace.",
+      "empty": "There are no e-learning modules in this category."
+    },
+    "location": {
+      "webinar": "Online (webinar)",
+      "unknown": "Location to be announced"
+    },
+    "tags": {
+      "elearning": "E-learning",
+      "webinar": "Webinar",
+      "full": "Full",
+      "public": "Public"
+    },
+    "state": {
+      "registered": "Registered",
+      "pending": "Awaiting approval",
+      "companyRegistrations": "{count} registration within your company | {count} registrations within your company"
+    },
+    "seats": {
+      "full": "Full, registration is no longer possible",
+      "left": "{count} seat left | {count} seats left",
+      "fullWaitlist": "Full · waiting list available"
+    },
+    "detail": {
+      "notFoundTitle": "Training not found",
+      "notFoundText": "This training does not exist (anymore) or is no longer available.",
+      "loginRequiredTitle": "Log in to view this training",
+      "loginRequiredText": "This training is only visible to Osec customers, or is no longer available. Log in to continue.",
+      "kitsTitle": "Available kits",
+      "kitsText": "You can choose a kit for this training when you register."
+    },
+    "facts": {
+      "type": "Training type",
+      "date": "Date",
+      "time": "Time",
+      "location": "Location",
+      "trainer": "Trainer",
+      "seats": "Availability"
+    },
+    "register": {
+      "panelTitle": "Registration",
+      "dialogTitle": "Register for training",
+      "registeredTitle": "You are registered",
+      "registeredText": "You will receive a confirmation by e-mail before the training.",
+      "registeredTextOnline": "You will receive the login details for this e-learning by e-mail.",
+      "fullTitle": "This training is full",
+      "fullText": "Registration is no longer possible.",
+      "intro": "Register for this training right away. You will receive a confirmation by e-mail.",
+      "introOnline": "Register and follow this e-learning whenever it suits you. You will receive the login details by e-mail.",
+      "unavailable": "Registering for this training is not possible with your account. Please contact {email}."
+    },
+    "request": {
+      "dialogTitle": "Request registration",
+      "dialogInfo": "Your request is sent automatically to the colleagues in your company who can approve registrations and to Osec. You will receive an e-mail as soon as your request has been approved or rejected.",
+      "pendingText": "Your request has been sent. You will receive an e-mail as soon as it has been approved or rejected.",
+      "approversTitle": "Who can approve your request?",
+      "moreApprovers": "and {count} others",
+      "intro": "This training requires approval. Your request is sent automatically to the colleagues in your company who can approve registrations and to Osec.",
+      "mailNotice": "You will receive an e-mail as soon as your request has been approved or rejected."
+    },
+    "form": {
+      "kit": "Preferred kit",
+      "kitPlaceholder": "Choose a kit (optional)",
+      "comments": "Comments (optional)",
+      "commentsPlaceholder": "For example dietary requirements or a question for the trainer"
+    },
+    "colleagues": {
+      "title": "Register colleagues",
+      "help": "The colleagues below have a My Osec account and can be registered for this training. Is a colleague missing? Create a My Osec account for them under {users}.",
+      "usersLink": "Users",
+      "search": "Search by name or e-mail address",
+      "empty": "No colleagues found.",
+      "you": "You",
+      "registerTitle": "Register colleague"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "E-mail address",
+      "role": "Role",
+      "state": "Status",
+      "kit": "Kit",
+      "training": "Training",
+      "date": "Date",
+      "participant": "Participant",
+      "requestedAt": "Requested on",
+      "comment": "Comment",
+      "company": "Company",
+      "issuedAt": "Issue date",
+      "certificate": "Certificate"
+    },
+    "unregister": {
+      "title": "Confirm unregistration",
+      "withdrawTitle": "Withdraw request",
+      "message": "Are you sure you want to unregister from this training?",
+      "withdrawMessage": "Are you sure you want to withdraw your request for this training?",
+      "messageColleague": "Are you sure you want to unregister {name} from this training?"
+    },
+    "requests": {
+      "link": "Requests",
+      "title": "Training requests",
+      "subtitle": "Review the pending registration requests from colleagues in your company.",
+      "empty": "No pending requests",
+      "emptyDescription": "There are currently no registrations waiting for your approval.",
+      "approveTitle": "Approve request",
+      "approveMessage": "After approval the participant is registered for the training and will be notified by e-mail.",
+      "rejectTitle": "Reject request",
+      "rejectMessage": "The requester will be notified by e-mail that the request has been rejected.",
+      "reason": "Reason (optional)",
+      "reasonPlaceholder": "Briefly explain why the request is rejected",
+      "forbidden": "You do not have permission to review training requests."
+    },
+    "certificates": {
+      "link": "Certificates",
+      "title": "Certificates",
+      "subtitle": "The certificates you have obtained at the Osec Academy.",
+      "subtitleCompany": "The certificates you and your colleagues have obtained at the Osec Academy.",
+      "empty": "No certificates yet",
+      "emptyDescription": "As soon as a training has been completed successfully, the certificate will appear here.",
+      "filePrefix": "certificate"
+    },
+    "messages": {
+      "actionFailed": "The action could not be completed.",
+      "registered": "You are registered for this training.",
+      "requestSent": "Your request has been sent and is awaiting approval.",
+      "colleagueRegistered": "{name} has been registered for this training.",
+      "unregistered": "You have been unregistered from this training.",
+      "requestWithdrawn": "Your request has been withdrawn.",
+      "colleagueUnregistered": "{name} has been unregistered from this training.",
+      "requestApproved": "The request from {name} has been approved.",
+      "requestRejected": "The request from {name} has been rejected."
+    },
+    "roles": {
+      "standard": "Standard",
+      "installer": "Installer",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "manager": "Manager",
+      "admincustom": "Administrator (custom)",
+      "admin": "Administrator"
+    },
+    "waitlist": {
+      "tagFull": "Full · waiting list",
+      "state": "Waiting list",
+      "statePosition": "Waiting list (position {position})",
+      "count": "Nobody on the waiting list yet | {count} person on the waiting list | {count} people on the waiting list",
+      "join": "Join waiting list",
+      "joinIntro": "Put yourself on the waiting list. As soon as a seat becomes available you will be registered and notified by e-mail.",
+      "dialogTitle": "Join waiting list",
+      "colleagueDialogTitle": "Put colleague on waiting list",
+      "dialogInfo": "This training is full. You will be placed on the waiting list and notified by e-mail as soon as a seat becomes available.",
+      "colleagueDialogInfo": "This training is full. {name} will be placed on the waiting list and notified by e-mail as soon as a seat becomes available.",
+      "confirmJoin": "Join waiting list",
+      "requestFullNote": "This training is full. Once approved you will be placed on the waiting list and notified as soon as a seat becomes available.",
+      "fullOthersText": "You can still put colleagues on the waiting list below.",
+      "panelTitle": "You are on the waiting list",
+      "panelTitlePosition": "You are on the waiting list (position {position})",
+      "panelText": "As soon as a seat becomes available you will be registered and notified by e-mail.",
+      "withdraw": "Leave waiting list",
+      "withdrawTitle": "Leave waiting list",
+      "withdrawMessage": "Are you sure you want to remove yourself from the waiting list for this training?",
+      "withdrawMessageColleague": "Are you sure you want to remove {name} from the waiting list for this training?",
+      "messages": {
+        "joined": "You are on the waiting list for this training.",
+        "colleagueJoined": "{name} has been placed on the waiting list.",
+        "withdrawn": "You are no longer on the waiting list.",
+        "colleagueWithdrawn": "{name} has been removed from the waiting list."
+      }
+    }
   }
 }

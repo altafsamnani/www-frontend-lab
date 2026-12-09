@@ -302,8 +302,35 @@ const routes = [
     name: 'Academy',
     component: () => import('@/views/Academy.vue'),
     meta: {
+      group: 'academy',
+    },
+  },
+  {
+    path: '/academy/requests',
+    name: 'AcademyRequests',
+    component: () => import('@/views/academy/AcademyRequests.vue'),
+    meta: {
       auth: true,
+      group: 'academy',
       layout: 'user',
+    },
+  },
+  {
+    path: '/academy/certificates',
+    name: 'AcademyCertificates',
+    component: () => import('@/views/academy/AcademyCertificates.vue'),
+    meta: {
+      auth: true,
+      group: 'academy',
+      layout: 'user',
+    },
+  },
+  {
+    path: '/academy/:id(\\d+)',
+    name: 'AcademyTraining',
+    component: () => import('@/views/academy/AcademyTraining.vue'),
+    meta: {
+      group: 'academy',
     },
   },
   {

@@ -6,6 +6,7 @@
         <vee-field type="hidden" name="imageIds" v-model="uploadedImages" id="imageIds" />
         <FileUpload
           name="fileUpload[]"
+          :accept="acceptedFileTypes.join(',')"
           customUpload
           :auto="true"
           :multiple="true"
@@ -153,7 +154,10 @@
     }
     files.value.map((file) => {
       if (!acceptedFileTypes.includes(file.type)) {
-        hasError.value = t('file_upload.file_invalid_type', { fileType: file.type })
+        hasError.value = t('file_upload.file_invalid_type', {
+          fileType: file.type,
+          allowedTypes: acceptedFileTypes.join(', '),
+        })
         return
       }
       totalSize.value += parseFloat(formatSize(file.size, 'MB'))
