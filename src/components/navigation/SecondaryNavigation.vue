@@ -196,6 +196,7 @@
     {
       label: 'navigation.academy',
       route: '/academy',
+      visible: false,
     },
     {
       label: 'navigation.support',

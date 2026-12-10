@@ -207,7 +207,7 @@
     return 'U'
   })
 
-  const academyMenuHidden = false
+  const academyMenuHidden = true
 
   const activeItem = ref(0)
   const activeSubItem = ref(-1)
