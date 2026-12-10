@@ -207,6 +207,8 @@
     return 'U'
   })
 
+  const academyMenuHidden = true
+
   const activeItem = ref(0)
   const activeSubItem = ref(-1)
 
@@ -261,19 +263,21 @@
     if (canViewRma.value) {
       supportItems.push({ label: 'menu.returnsRepairs', icon: 'pi pi-reply', route: '/rmas' })
     }
-    supportItems.push({ label: 'menu.academy', icon: 'pi pi-graduation-cap', route: '/academy' })
-    if (canCreateTraining.value) {
+    if (!academyMenuHidden) {
+      supportItems.push({ label: 'menu.academy', icon: 'pi pi-graduation-cap', route: '/academy' })
+      if (canCreateTraining.value) {
+        supportItems.push({
+          label: 'menu.academyRequests',
+          icon: 'pi pi-inbox',
+          route: '/academy/requests',
+        })
+      }
       supportItems.push({
-        label: 'menu.academyRequests',
-        icon: 'pi pi-inbox',
-        route: '/academy/requests',
+        label: 'menu.academyCertificates',
+        icon: 'pi pi-verified',
+        route: '/academy/certificates',
       })
     }
-    supportItems.push({
-      label: 'menu.academyCertificates',
-      icon: 'pi pi-verified',
-      route: '/academy/certificates',
-    })
     if (supportItems.length > 0) {
       items.push({
         label: 'menu.supportLearning',
